@@ -74,11 +74,21 @@ button[disabled]{opacity:.4;cursor:default}
 #sf.now::before{content:'এখন সুগার মাপুন ও রেকর্ড করুন';display:block;font-weight:700;color:var(--ac);margin-bottom:6px}
 details.dn2,details.g{margin:8px 0}details.dn2>summary,details.g>summary{min-height:48px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--ok);font-weight:600;cursor:pointer}details.g>summary{color:var(--ink)}
 .it.pri{border-left:4px solid var(--wn)}.pw{display:block;color:var(--wn);font-weight:600}.cd textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;padding:10px}
+body{padding-bottom:76px}
+#nv{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nv button{flex:1;min-height:58px;border:0;background:none;color:var(--ink);opacity:.7;font:inherit;font-weight:600;font-size:.95rem}
+#nv button.on{opacity:1;color:var(--ac);box-shadow:inset 0 4px 0 var(--ac)}
+#chf{min-height:48px;width:100%;margin-top:6px;font:inherit}
+.it.tc{padding:10px;margin:5px 0;border-top:0;border-radius:10px}.it.tc small{color:inherit;opacity:.85}.it.tc .pw{color:inherit;font-weight:700}
+.it.tc.late{box-shadow:inset 0 0 0 3px var(--er)}.it.tc.due{box-shadow:inset 0 0 0 3px var(--wn)}
+.it.ro{cursor:default;display:flex;justify-content:space-between;align-items:center;gap:10px}.it .st{font-weight:700;white-space:nowrap}
+.gh{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;font-weight:700;margin-top:14px}
 </style>
 </head>
 <body>
 <header class="pn"><div class="hd"><div><h1>ঔষধ ও স্বাস্থ্য ড্যাশবোর্ড</h1><p>নূর জাহান হাসান • ৫৫ বছর • স্কয়ার হাসপাতাল থেকে ছুটি: ১৬ নভেম্বর ২০২৬</p></div><div class="ck" id="ck"></div></div><div class="mt" id="mt"></div><button id="wb" class="x" hidden></button></header><div id="gt" hidden><div id="gb"></div></div>
 <main>
+<div id="tabmain">
 <h2>আজকের সতর্কতা</h2><div id="al"></div>
 
 <h2>ওষুধ খাওয়ার ফর্ম</h2>
@@ -114,11 +124,22 @@ details.dn2,details.g{margin:8px 0}details.dn2>summary,details.g>summary{min-hei
 <details class="g"><summary>নতুন নোট যোগ করুন</summary><div class="cd"><div class="fg"><label>ডাক্তার<input id="ndr" type="text" placeholder="e.g. Dr. Mosaddeque Ahmed"></label><label>রোগ/অবস্থা (কমা দিয়ে)<input id="nim" type="text" placeholder="HTN, DM, CKD-5"></label><label class="w">পরামর্শ / নোট<textarea id="nad" rows="4"></textarea></label><label class="w">তারিখ ও সময় (ফাঁকা থাকলে এখনকার সময়)<input id="ndt" type="datetime-local"></label></div><button class="p" id="nbtn">নোট সংরক্ষণ করুন</button><div id="nmsg"></div></div></details>
 <h2>আগের প্রেসক্রিপশনে নেওয়া ডোজ (১৯ নভেম্বর বিকাল ৫টার পর)</h2><div id="pw2"></div>
 
-<h2>সব রেকর্ড ডাউনলোড</h2><div class="cd"><p class="mu">ওষুধ, সুগার ও ইনসুলিন, প্রেসার, শরীরের মাপ, ডাক্তারের নোট — সব রেকর্ড একটি CSV ফাইলে (Excel বা Google Sheets-এ খোলা যাবে)।</p><button class="p" id="ex">CSV ডাউনলোড করুন</button><p class="mu" id="exm"></p></div>
+<h2>সব রেকর্ড ডাউনলোড</h2><div class="cd"><p class="mu">ওষুধ, সুগার ও ইনসুলিন, প্রেসার, শরীরের মাপ, ডাক্তারের নোট — সব রেকর্ড একটি CSV ফাইলে (Excel বা Google Sheets-এ খোলা যাবে)।</p><button class="p" id="ex">সব রেকর্ড — CSV ডাউনলোড</button>
+<button class="p" id="exs">শুধু ব্লাড সুগারের রেকর্ড — CSV</button>
+<button class="p" id="exb">শুধু ব্লাড প্রেসারের রেকর্ড — CSV</button><p class="mu" id="exm"></p></div>
 
 <h2>আসন্ন ঘটনা</h2><div id="ev"></div>
 <p class="mu">এই পাতা ডাক্তারের ছুটির সারাংশ (১৬/১১/২০২৬) থেকে তৈরি; এটি ডাক্তারের পরামর্শের বিকল্প নয়। কোনো ওষুধ নিজে বন্ধ বা বদলাবেন না। রেকর্ড অনলাইনে জমা থাকে এবং পাসকোড জানা সবাই সব ডিভাইসে দেখতে পারেন।</p>
+</div>
+<div id="tabsch" hidden></div>
+<div id="tabch" hidden>
+<h2>ব্লাড সুগার চার্ট</h2>
+<div class="cd"><label class="w">কোন সময়ের মাপ দেখাবেন<select id="chf"></select></label><div id="chs"></div><p class="mu" id="chn"></p></div>
+<h2>ব্লাড প্রেসার চার্ট</h2>
+<div class="cd"><div id="chb"></div><p class="mu" id="chbn"></p></div>
+</div>
 </main>
+<nav id="nv" aria-label="ট্যাব"><button data-tab="main" class="on">ফর্ম</button><button data-tab="sch">আজকের সব ওষুধ</button><button data-tab="ch">চার্ট</button></nav>
 <script>
 const SL={M:['সকাল',8,'সকালের'],N:['দুপুর',14,'দুপুরের'],E:['রাত',21,'রাতের'],D:['ইনজেকশন',10,'ইনজেকশনের']},
 BASE={M:6,N:0,E:4},INS_MIN=8,
@@ -186,6 +207,7 @@ D.tk=D.tk||{};D.pr=D.pr||{};D.ins=D.ins||[];D.bp=D.bp||[];
 D.tb=D.tb||{};D.rx=D.rx||{};D.vt=D.vt||[];D.cn=D.cn||[];
 const U='https://azejgshuplqurdgelhbw.supabase.co/rest/v1/',AK='sb_publishable_GO-_QMkFeQTyUt_GGs7KAg_XGB_r3jV',iso=t=>new Date(t).toISOString();
 let PC=localStorage.getItem('sinho_pc')||'',WHO=localStorage.getItem('sinho_who')||'',R=null,dirty=false,busy=false;
+const FRESH=!PC;
 const api=(p,o={})=>fetch(U+p,{...o,headers:{apikey:AK,'x-profile-key':PC,'Content-Type':'application/json',Prefer:'return=minimal',...(o.headers||{})}}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>t?JSON.parse(t):null);
 function flat(d){const o={};
 Object.keys(d.tk).forEach(k=>{const[p,m,s]=k.split('|');const x=(d.rx||{})[k]||'prior';o['m|'+k+'|'+x]=['med_doses',{dose_date:p,med_id:m,slot:s,taken_at:iso(d.tk[k]),rx_version:x},'dose_date=eq.'+p+'&med_id=eq.'+m+'&slot=eq.'+s,(d.tb||{})[k]]});
@@ -212,7 +234,7 @@ Object.keys(L.pr).forEach(k=>{const s=new Set(n.pr[k]||[]);L.pr[k].forEach(t=>s.
 ['ins','bp','vt','cn'].forEach(k=>{const s=new Set(n[k].map(e=>e.t));(L[k]||[]).forEach(e=>{if(!s.has(e.t))n[k].push({...e,by:e.by||WHO})});n[k].sort((x,y)=>x.t-y.t)});dirty=true}
 D=n;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}renderAll();push()}
 const save=()=>{Object.keys(D.rx).forEach(k=>{if(!D.tk[k])delete D.rx[k]});Object.keys(D.tk).forEach(k=>{if(!D.tb[k])D.tb[k]=WHO||''});[...D.ins,...D.bp,...D.vt,...D.cn].forEach(e=>{if(!e.by)e.by=WHO||''});try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}dirty=true;push()};
-let first=true;const sync=()=>{if(!PC||!WHO||dirty||busy)return;pull(first).then(()=>{first=false}).catch(()=>{})};
+let first=true;const sync=()=>{if(!PC||!WHO||dirty||busy)return;pull(first&&FRESH).then(()=>{first=false}).catch(()=>{})};
 function pick(n){WHO=n;localStorage.setItem('sinho_who',n);$('gt').hidden=true;$('wb').hidden=false;$('wb').textContent='👤 '+n+' ▾';sync()}
 async function names(){const b=$('gb');b.innerHTML='<p>কে ফর্ম পূরণ করছেন?</p>';try{(await api('form_users?select=name&order=sort_order')).forEach(x=>{const e=document.createElement('button');e.textContent=x.name;e.onclick=()=>pick(x.name);b.appendChild(e)})}catch(e){}
 const c=document.createElement('button');c.textContent='পাসকোড বদলান';c.onclick=()=>{PC='';localStorage.removeItem('sinho_pc');gate()};b.appendChild(c)}
@@ -298,7 +320,7 @@ $('dl').textContent=WD[sel.getDay()]+', '+fd(sel)+' '+bn(sel.getFullYear());$('p
 const card=(k,a,cls,bd)=>{const n=a.filter(x=>D.tk[x.key]).length;
 let h='<div class="cd '+cls+'"><div class="sh"><span>'+(bd?'<em class="bd'+(cls=='miss'?' b3':'')+'">'+bd+'</em>':'')+(k=='D'?'ইনজেকশন (মঙ্গল ও শুক্র)':ft(SL[k][1]))+'</span><span>'+bn(n)+'/'+bn(a.length)+'<button data-all="'+k+'"'+(n==a.length?' disabled':'')+'>সব নিয়েছি</button></span></div>';
 a.slice().sort((p,q)=>rk(p.m,k)-rk(q.m,k)).forEach(x=>{const m=x.m,tk=D.tk[x.key],t=at(sel,x.h).getTime(),late=isT&&!tk&&now>t+18e5,due=isT&&!tk&&!late&&now>=t-18e5;
-h+='<label class="it '+(tk?'dn':late?'late':due?'due':'')+(x.pri?' pri':'')+'"><input type="checkbox" data-t="'+x.key+'"'+(tk?' checked':'')+'><span><b>'+m.n+'</b> — '+m.q+'<small>'+m.u+' • '+((m.mm&&m.mm[k])||m.m)+(m.tm&&m.tm[k]?' ('+ft(m.tm[k])+')':'')+'</small><small>'+crs(m,sel)+(tk&&isT?' • নেওয়া হয়েছে '+tm(tk)+(D.tb[x.key]?' • '+D.tb[x.key]:''):late?' • দেরি হয়েছে':'')+'</small>'+(x.pri?'<small class="pw">'+P1+'</small>':'')+'</span></label>'});return h+'</div>'};
+h+='<label class="it tc '+(tk?'dn':late?'late':due?'due':'')+(x.pri?' pri':'')+'" style="background:'+shade(m,k)+';color:'+fg(shade(m,k))+'"><input type="checkbox" data-t="'+x.key+'"'+(tk?' checked':'')+'><span><b>'+m.n+'</b> — '+m.q+'<small>'+m.u+' • '+((m.mm&&m.mm[k])||m.m)+(m.tm&&m.tm[k]?' ('+ft(m.tm[k])+')':'')+'</small><small>'+crs(m,sel)+(tk&&isT?' • নেওয়া হয়েছে '+tm(tk)+(D.tb[x.key]?' • '+D.tb[x.key]:''):late?' • দেরি হয়েছে':'')+'</small>'+(x.pri?'<small class="pw">'+P1+'</small>':'')+'</span></label>'});return h+'</div>'};
 const ks=['D','M','N','E'].filter(k=>L.some(x=>x.k==k));let h='';
 if(!isT)h=ks.map(k=>card(k,L.filter(x=>x.k==k),'','')).join('');
 else{const I=ks.map(k=>{const a=L.filter(x=>x.k==k);return{k,a,st:Math.min(...a.map(x=>at(sel,x.h).getTime()))-18e5,un:a.some(x=>!D.tk[x.key])}}).filter(o=>now>=o.st),
@@ -325,12 +347,39 @@ $('vv').onclick=()=>{const f=parseFloat(en($('vtf').value)),h=parseFloat(en($('v
 if((isNaN(f)&&isNaN(h)&&isNaN(i))||!ok(f,90,110)||!ok(h,50,250)||!ok(i,8,80)){$('vm').innerHTML='<div class="al er">অন্তত একটি মাপ ইংরেজি সংখ্যায় লিখুন (তাপমাত্রা °F ৯০–১১০, উচ্চতা সেমি ৫০–২৫০, BMI ৮–৮০)।</div>';return}
 if(!(T>0)||T>Date.now()+6e4){$('vm').innerHTML='<div class="al er">তারিখ ও সময় ঠিক নেই; ভবিষ্যতের সময় দেওয়া যাবে না।</div>';return}
 D.vt.push({t:T,f:isNaN(f)?null:f,h:isNaN(h)?null:h,i:isNaN(i)?null:i});D.vt.sort((x,y)=>x.t-y.t);save();['vtf','vhc','vbm','vdt'].forEach(x=>$(x).value='');$('vm').innerHTML='<div class="al ok">সংরক্ষিত হয়েছে ✓</div>';renderAll()};
+const SH={M:['#FFF9C4','#FFEB3B','#F57F17'],N:['#C8E6C9','#4CAF50','#1B5E20'],E:['#BBDEFB','#2196F3','#0D47A1']},
+fg=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),L=.2126*v[0]+.7152*v[1]+.0722*v[2];return (L+.05)/.05>=1.05/(L+.05)?'#000':'#fff'},
+shade=(m,k)=>SH[k=='D'?'M':k][rk(m,k)],
+FL=[['all','সব'],['M|f','সকালের নাস্তার আগে'],['M|p','সকালের নাস্তার পরে (২ ঘণ্টা)'],['N|f','দুপুরের খাবারের আগে'],['N|p','দুপুরের খাবারের পরে (২ ঘণ্টা)'],['E|f','রাতের খাবারের আগে'],['E|p','রাতের খাবারের পরে (২ ঘণ্টা)']];
+function rSch(){const td=dt0(NOW()),now=NOW(),L=items(td),G=[['সকাল',['D','M'],'M'],['দুপুর ও বিকাল',['N'],'N'],['রাত',['E'],'E']],
+sw=c=>'<span style="display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:'+c+'"></span>';
+let h='<h2>আজকের সব ওষুধ</h2><p class="mu">'+WD[td.getDay()]+', '+fd(td)+' '+bn(td.getFullYear())+' — সকাল (হলুদ), দুপুর ও বিকাল (সবুজ), রাত (নীল)। হালকা রং = খাবারের আগে, মাঝারি = খাবারের মাঝে, গাঢ় = খাবারের পরে।</p><div class="cd">'+['খাবারের আগে','খাবারের মাঝে','খাবারের পরে'].map((t,i)=>t+' '+['M','N','E'].map(k=>sw(SH[k][i])).join('')).join(' &nbsp; ')+'</div>';
+G.forEach(g=>{const a=L.filter(x=>g[1].includes(x.k)).sort((p,q)=>rk(p.m,p.k)-rk(q.m,q.k)||p.h-q.h);if(!a.length)return;const hc=SH[g[2]][1],n=a.filter(x=>D.tk[x.key]).length;
+h+='<div class="gh" style="background:'+hc+';color:'+fg(hc)+'"><span>'+g[0]+'</span><span>'+bn(n)+'/'+bn(a.length)+' নেওয়া হয়েছে</span></div>';
+a.forEach(x=>{const m=x.m,tk=D.tk[x.key],c=shade(m,x.k),late=!tk&&now>at(td,x.h).getTime()+18e5;
+h+='<div class="it tc ro'+(tk?' dn':late?' late':'')+(x.pri?' pri':'')+'" style="background:'+c+';color:'+fg(c)+'"><span><b>'+m.n+'</b> — '+m.q+'<small>'+m.u+' • '+((m.mm&&m.mm[x.k])||m.m)+(m.tm&&m.tm[x.k]?' ('+ft(m.tm[x.k])+')':'')+'</small>'+(x.pri?'<small class="pw">'+P1+'</small>':'')+'</span><span class="st">'+(tk?'✓ '+tm(tk):late?'বাকি':'পরে')+'</span></div>'})});
+$('tabsch').innerHTML=h}
+function chart(A,S,lo,hi){if(!A.length)return'<p class="mu">এই সময়ের কোনো রেকর্ড নেই।</p>';const W=640,H=290,l=46,r=16,t=18,b=54,n=A.length,px=i=>n==1?l+(W-l-r)/2:l+i*(W-l-r)/(n-1),py=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));let g='';
+for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=py(v);g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--ln)"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end" style="fill:var(--ink)" font-size="12">'+bn(+v.toFixed(1))+'</text>'}
+const k=Math.ceil(n/8);A.forEach((p,i)=>{if(i%k==0||i==n-1){const d=sh(p.t);g+='<text x="'+px(i)+'" y="'+(H-b+16)+'" text-anchor="middle" style="fill:var(--ink)" font-size="11">'+bn(d.getDate())+'/'+bn(d.getMonth()+1)+'</text><text x="'+px(i)+'" y="'+(H-b+30)+'" text-anchor="middle" style="fill:var(--ink);opacity:.7" font-size="10">'+bn(P(d.getHours()))+':'+bn(P(d.getMinutes()))+'</text>'}});
+S.forEach((s,j)=>{g+='<polyline fill="none" stroke-width="2.5" style="stroke:'+s.c+'" points="'+A.map((p,i)=>px(i)+','+py(p.v[j])).join(' ')+'"/>';
+A.forEach((p,i)=>{const d=sh(p.t);g+='<circle cx="'+px(i)+'" cy="'+py(p.v[j])+'" r="4.5" style="fill:'+s.c+'"><title>'+bn(d.getDate())+'/'+bn(d.getMonth()+1)+' '+bn(P(d.getHours()))+':'+bn(P(d.getMinutes()))+' — '+bn(p.v[j])+'</title></circle>'+(n<=12?'<text x="'+px(i)+'" y="'+(py(p.v[j])+(j?16:-8))+'" text-anchor="middle" style="fill:var(--ink)" font-size="11">'+bn(p.v[j])+'</text>':'')})});
+return'<svg viewBox="0 0 '+W+' '+H+'" role="img" style="width:100%;height:auto">'+g+'</svg>'}
+function rCh(){const f=$('chf').value||'all',q=f.split('|'),A=D.ins.filter(e=>f=='all'||(e.ml==q[0]&&(e.w||'f')==q[1])).map(e=>({t:e.t,v:[e.g]})),v=A.map(p=>p.v[0]);
+$('chs').innerHTML=chart(A,[{c:'var(--ac)'}],0,Math.max(10,Math.ceil(Math.max(0,...v)+1)));
+$('chn').textContent=v.length?'মোট '+bn(v.length)+'টি • সর্বনিম্ন '+bn(Math.min(...v))+' • সর্বোচ্চ '+bn(Math.max(...v))+' • গড় '+bn((v.reduce((a,b)=>a+b,0)/v.length).toFixed(1))+' mmol/L':'';
+const B=D.bp.map(e=>({t:e.t,v:[e.s,e.d]}));
+$('chb').innerHTML=chart(B,[{c:'var(--er)'},{c:'var(--in)'}],B.length?Math.floor((Math.min(...B.map(p=>p.v[1]))-10)/10)*10:0,B.length?Math.ceil((Math.max(...B.map(p=>p.v[0]))+10)/10)*10:1);
+$('chbn').innerHTML=B.length?'<span style="color:var(--er)">●</span> উপরের (সিস্টোলিক) &nbsp; <span style="color:var(--in)">●</span> নিচের (ডায়াস্টোলিক) • মোট '+bn(B.length)+'টি':''}
+function showTab(t){['main','sch','ch'].forEach(x=>{$('tab'+x).hidden=x!=t});[...$('nv').children].forEach(b=>b.classList.toggle('on',b.dataset.tab==t));try{localStorage.setItem('sinho_tab',t)}catch(e){}if(t=='sch')rSch();if(t=='ch')rCh();window.scrollTo(0,0)}
+$('chf').innerHTML=FL.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');$('chf').onchange=rCh;
+$('nv').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tab)showTab(b.dataset.tab)});
 function rPri(){const L=priKeys();$('pw2').innerHTML=L.length?'<div class="al wn"><b>'+P2+'</b></div>'+L.map(x=>'<div class="lg"><span>'+fd(x[1])+' • '+SL[x[3]][0]+'</span><span>'+x[2].n+' — '+x[2].q+' • '+((x[2].mm&&x[2].mm[x[3]])||x[2].m)+'</span><button data-cv="'+x[0]+'">নতুন নিয়মে আপডেট</button></div>').join('')+'<button class="p" data-cvall="1">সব নতুন নিয়মে আপডেট করুন</button>':'<p class="mu">আগের প্রেসক্রিপশন অনুযায়ী নেওয়া কোনো ডোজ নেই ✓</p>'}
 $('nbtn').onclick=()=>{const T=pt('ndt'),ad=$('nad').value.trim().slice(0,2000),im=$('nim').value.split(',').map(x=>x.trim()).filter(Boolean),dr=$('ndr').value.trim().slice(0,150),o=$('nmsg');
 if(!ad&&!im.length){o.innerHTML='<div class="al er">রোগ/অবস্থা বা পরামর্শ লিখুন।</div>';return}
 if(!(T>0)||T>Date.now()+6e4){o.innerHTML='<div class="al er">তারিখ ও সময় ঠিক নেই; ভবিষ্যতের সময় দেওয়া যাবে না।</div>';return}
 D.cn.push({t:T,dr,im,ad,by:WHO||''});D.cn.sort((a,b)=>a.t-b.t);save();['ndr','nim','nad','ndt'].forEach(x=>$(x).value='');o.innerHTML='<div class="al ok">সংরক্ষিত হয়েছে ✓</div>';renderAll()};
-function renderAll(){rLive();rSlots();rPrn();rEv();rLogs();rDiet();rTl();rPri()}
+function renderAll(){rLive();rSlots();rPrn();rEv();rLogs();rDiet();rTl();rPri();rSch();rCh()}
 function calc(){const g=parseFloat(en($('g').value)),o=$('rc');if(!(g>0&&g<60)){o.innerHTML='';return}
 const r=adv(g,$('w').value,$('ml').value,$('ea').value),s=gs(g,$('w').value);
 o.innerHTML='<div class="al '+r.c+'"><b>'+r.h+'</b><br>'+r.t+'<br><small>সুগার '+bn(g)+' mmol/L — '+s[0]+'</small></div>';$('u').value=r.u}
@@ -344,6 +393,15 @@ $('bv').onclick=()=>{const s=parseInt(en($('bs').value)),d=parseInt(en($('bd').v
 if(!(s>50&&s<260&&d>30&&d<160)){$('bm').innerHTML='<div class="al er">উপরের ও নিচের প্রেসার ইংরেজি সংখ্যায় লিখুন (যেমন 120 ও 80)।</div>';return}
 const T=pt('bdt');if(!(T>0)||T>Date.now()+6e4){$('bm').innerHTML='<div class="al er">তারিখ ও সময় ঠিক নেই; ভবিষ্যতের সময় দেওয়া যাবে না।</div>';return}
 D.bp.push({t:T,s,d});D.bp.sort((x,y)=>x.t-y.t);save();$('bs').value='';$('bd').value='';$('bdt').value='';const r=bs(s,d);$('bm').innerHTML='<div class="al '+r[1]+'">'+bn(s)+'/'+bn(d)+' — '+r[0]+'</div>';renderAll()};
+const dlCsv=(name,H,R)=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['\ufeff'+[H].concat(R).map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=name+'-'+ymd(NOW())+'.csv';document.body.appendChild(a);a.click();a.remove()},
+tm2=t=>{const d=sh(t);return[ymd(d),P(d.getHours())+':'+P(d.getMinutes())]};
+$('exs').onclick=()=>{const E={y:'স্বাভাবিক',h:'অর্ধেক',n:'খেতে পারেননি'},R=D.ins.slice().sort((a,b)=>a.t-b.t).map(e=>tm2(e.t).concat([SL[e.ml]?SL[e.ml][0]:'',e.w=='p'?'খাবারের ২ ঘণ্টা পরে':'খাবারের আগে',e.g,e.u,e.a==null?'':e.a,E[e.ea]||'',e.by||'']));
+if(!R.length){$('exm').textContent='এখনো কোনো সুগারের রেকর্ড নেই।';return}
+dlCsv('blood-sugar-records',['তারিখ','সময় (ঢাকা)','বেলা','সুগার মাপা','সুগার (mmol/L)','ইনসুলিন (ইউনিট)','পরামর্শ (ইউনিট)','খাবার','কে লিখেছেন'],R);$('exm').textContent=bn(R.length)+'টি সুগারের রেকর্ড ডাউনলোড হয়েছে।'};
+$('exb').onclick=()=>{const R=D.bp.slice().sort((a,b)=>a.t-b.t).map(e=>tm2(e.t).concat([e.s,e.d,bs(e.s,e.d)[0],e.by||'']));
+if(!R.length){$('exm').textContent='এখনো কোনো প্রেসারের রেকর্ড নেই।';return}
+dlCsv('blood-pressure-records',['তারিখ','সময় (ঢাকা)','উপরের (সিস্টোলিক)','নিচের (ডায়াস্টোলিক)','অবস্থা','কে লিখেছেন'],R);$('exm').textContent=bn(R.length)+'টি প্রেসারের রেকর্ড ডাউনলোড হয়েছে।'};
 $('ex').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',nm=(id,p)=>{const m=MD.concat(PRN).find(x=>x.id==id&&(!x.from||p>=ymd(x.from))&&(!x.until||p<=ymd(x.until)));return m?m.n+' ('+m.g+')':id},
 dt=t=>{const d=sh(t);return[ymd(d),P(d.getHours())+':'+P(d.getMinutes())]},E={y:'স্বাভাবিক',h:'অর্ধেক',n:'খেতে পারেননি'},R=[];
 Object.keys(D.tk).forEach(k=>{const[p,m,sl]=k.split('|');R.push([D.tk[k],['ওষুধ (নিয়মিত)',p,dt(D.tk[k])[1],nm(m,p),SL[sl]?SL[sl][0]:sl,'','','','','','','',D.tb[k]||'']])});
@@ -372,8 +430,8 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
 $('dg').innerHTML=G.map(g=>'<h3>'+g[0]+'</h3>'+g[1].map(r=>'<div class="al '+r[0]+'"><b>'+r[1]+':</b> '+r[2]+'</div>').join('')).join('');document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)OP[k]=e.target.open},true);
 const h0=NOW().getHours();$('ml').value=h0<11?'M':h0<17?'N':'E';
 $('mh').textContent='সুগার মাপার সময়সূচি (খাবারের সময় ধরা হয়েছে): '+['M','N','E'].map(k=>MEAL[k].n+' '+ft(Math.floor(MEAL[k].h),Math.round(MEAL[k].h%1*60))).join(' • ')+' — প্রতিবার খাবারের আগে ও ২ ঘণ্টা পরে।';
-rClock();renderAll();if(PC&&WHO){pick(WHO)}else gate();setInterval(sync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
-let n=0;setInterval(()=>{rClock();const t=ymd(NOW());if(t!=cur){cur=t;sel=dt0(NOW());renderAll()}else{rLive();if(++n%3==0){rSlots();rDiet();rTl()}}},20000);
+rClock();renderAll();if(PC&&WHO){pick(WHO)}else gate();try{const tb=localStorage.getItem('sinho_tab');if(tb&&tb!='main')showTab(tb)}catch(e){}setInterval(sync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+let n=0;setInterval(()=>{rClock();const t=ymd(NOW());if(t!=cur){cur=t;sel=dt0(NOW());renderAll()}else{rLive();if(++n%3==0){rSlots();rDiet();rTl();rSch()}}},20000);
 </script>
 </body>
 </html>
