@@ -117,12 +117,12 @@ body{padding-bottom:76px}
 <button class="p" id="bv">রেকর্ড করুন</button><div id="bm"></div><h3>সাম্প্রতিক রেকর্ড</h3><div id="bl"></div></div>
 
 <h2>শরীরের মাপ (তাপমাত্রা, উচ্চতা, BMI)</h2>
-<div class="cd"><div class="fg"><label>তাপমাত্রা (°F)<input id="vtf" lang="en" type="text" inputmode="decimal" placeholder="e.g. 98.0"></label><label>উচ্চতা (সেমি)<input id="vhc" lang="en" type="text" inputmode="decimal" placeholder="e.g. 154"></label><label>BMI<input id="vbm" lang="en" type="text" inputmode="decimal" placeholder="e.g. 33.3"></label><label class="w">আগের সময়ে মেপে থাকলে তারিখ ও সময় দিন (ফাঁকা থাকলে এখনকার সময়)<input id="vdt" type="datetime-local"></label></div>
+<div class="cd"><div class="fg"><label>তাপমাত্রা (°F)<input id="vtf" lang="en" type="text" inputmode="decimal" placeholder="e.g. 98.0"></label><label>উচ্চতা (সেমি)<input id="vhc" lang="en" type="text" inputmode="decimal" placeholder="e.g. 154"></label><label>BMI<input id="vbm" lang="en" type="text" inputmode="decimal" placeholder="e.g. 33.3"></label><label>ওজন (কেজি)<input id="vwk" lang="en" type="text" inputmode="decimal" placeholder="e.g. 75.7"></label><label class="w">আগের সময়ে মেপে থাকলে তারিখ ও সময় দিন (ফাঁকা থাকলে এখনকার সময়)<input id="vdt" type="datetime-local"></label></div>
 <button class="p" id="vv">রেকর্ড করুন</button><div id="vm"></div><h3>সাম্প্রতিক রেকর্ড</h3><div id="vl"></div></div>
 
 <h2>ডাক্তারের নোট ও আগের রেকর্ডের টাইমলাইন</h2><div id="tl"></div>
 <details class="g"><summary>নতুন নোট যোগ করুন</summary><div class="cd"><div class="fg"><label>ডাক্তার<input id="ndr" type="text" placeholder="e.g. Dr. Mosaddeque Ahmed"></label><label>রোগ/অবস্থা (কমা দিয়ে)<input id="nim" type="text" placeholder="HTN, DM, CKD-5"></label><label class="w">পরামর্শ / নোট<textarea id="nad" rows="4"></textarea></label><label class="w">তারিখ ও সময় (ফাঁকা থাকলে এখনকার সময়)<input id="ndt" type="datetime-local"></label></div><button class="p" id="nbtn">নোট সংরক্ষণ করুন</button><div id="nmsg"></div></div></details>
-<h2>আগের প্রেসক্রিপশনে নেওয়া ডোজ (১৯ নভেম্বর বিকাল ৫টার পর)</h2><div id="pw2"></div>
+<h2>আগের প্রেসক্রিপশনে নেওয়া ডোজ (প্রেসক্রিপশন বদলের পর)</h2><div id="pw2"></div>
 
 <h2>সব রেকর্ড ডাউনলোড</h2><div class="cd"><p class="mu">ওষুধ, সুগার ও ইনসুলিন, প্রেসার, শরীরের মাপ, ডাক্তারের নোট — সব রেকর্ড একটি CSV ফাইলে (Excel বা Google Sheets-এ খোলা যাবে)।</p><button class="p" id="ex">সব রেকর্ড — CSV ডাউনলোড</button>
 <button class="p" id="exs">শুধু ব্লাড সুগারের রেকর্ড — CSV</button>
@@ -148,7 +148,7 @@ WIN={f:[-.75,.25],p:[1.75,3.25]},
 TGT={f:'লক্ষ্য ৫–৬ mmol/L (সর্বোচ্চ ৭-এর নিচে)',p:'লক্ষ্য ৭–৮ mmol/L (সর্বোচ্চ ১০-এর নিচে)'},S=new Date(2026,10,16),K='sinho_med_v1',
 MN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
 WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],
-CUT=new Date(2026,10,19,17,0),MD=[
+CUT=new Date(2026,10,19,17,0),CUT2=new Date(2026,10,30,19,0),MD=[
 {id:'tic',n:'Ticalog 90mg',g:'Ticagrelor',u:'স্টেন্টে রক্ত জমাট বাঁধা রোধ',s:'ME',q:'১টি',m:'খাবারের পরে'},
 {id:'asp',n:'Carva 75mg',g:'Aspirin',u:'রক্ত জমাট বাঁধা রোধ',s:'N',q:'১টি',m:'খাবারের পরে'},
 {id:'ros',n:'Rosuva EZ 20/10mg',g:'Rosuvastatin+Ezetimibe',u:'কোলেস্টেরল কমায়',s:'E',q:'১টি',m:'রাতের খাবারের আগে'},
@@ -156,7 +156,7 @@ CUT=new Date(2026,10,19,17,0),MD=[
 {id:'bis',n:'Bisocor 2.5mg',g:'Bisoprolol',u:'হৃদস্পন্দন ও প্রেসার নিয়ন্ত্রণ',s:'M',q:'১টি',m:'খাবারের পরে',from:CUT},
 {id:'nit',n:'Anril SR 2.6mg',g:'Nitroglycerin',u:'বুকে ব্যথা প্রতিরোধ',s:'MN',q:'১টি',m:'খাবারের আগে • সকাল ৮টা ও দুপুর ২টায়'},
 {id:'tri',n:'Angivent-MR 35mg',g:'Trimetazidine',u:'হৃদপেশির সুরক্ষা',s:'ME',q:'১টি',m:'খাবারের পরে'},
-{id:'pan',n:'Trupan 20mg',g:'Pantoprazole',u:'গ্যাস্ট্রিক থেকে পাকস্থলী রক্ষা',s:'ME',q:'১টি',m:'খাবারের আধা ঘণ্টা আগে'},
+{id:'pan',n:'Trupan 20mg',g:'Pantoprazole',u:'গ্যাস্ট্রিক থেকে পাকস্থলী রক্ষা',s:'ME',q:'১টি',m:'খাবারের আধা ঘণ্টা আগে',until:CUT2,toPrn:1},
 {id:'fus',n:'Fusid 40mg',g:'Furosemide',u:'বাড়তি পানি কমায়',s:'M',q:'১টি',m:'খাবারের আগে • সকাল ৮টায়'},
 {id:'suz',n:'Suzyme 325mg',g:'Pancreatin',u:'হজমে সাহায্য (অগ্ন্যাশয়)',s:'MNE',q:'১টি',m:'খাবারের পরে',until:CUT},
 {id:'suz',n:'Suzyme 325mg',g:'Pancreatin',u:'হজমে সাহায্য (অগ্ন্যাশয়)',s:'MNE',q:'১টি',m:'খাবার খাওয়ার মাঝে',from:CUT},
@@ -177,6 +177,7 @@ CUT=new Date(2026,10,19,17,0),MD=[
 {id:'cef',n:'Cef-3 DS 400mg',g:'Cefixime',u:'অ্যান্টিবায়োটিক — কোর্স শেষ করুন',s:'ME',q:'১টি',m:'১২ ঘণ্টা পরপর',d:10,from:CUT,tm:{M:8,E:20},mm:{M:'নাস্তার পরে • ১২ ঘণ্টা পরপর',E:'রাতের খাবারের আগে • ১২ ঘণ্টা পরপর'}}],
 PRN=[
 {id:'ana',n:'Anadol 50mg',g:'Tramadol',u:'ব্যথা হলে',q:'১টি',m:'সকাল ও রাতে (১+০+১) — যেদিন ব্যথা হয়',mx:2,from:CUT},
+{id:'pan',n:'Trupan 20mg',g:'Pantoprazole',u:'গ্যাস্ট্রিকের সমস্যা হলে',q:'১টি',m:'খাবারের ৩০ মিনিট আগে (সকালে ও রাতে) — যেদিন গ্যাস্ট্রিকের সমস্যা হয়',mx:2,from:CUT2},
 {id:'par',n:'Ace Power 1000mg',g:'Paracetamol',u:'ব্যথা হলে',q:'১টি',m:'খাবারের পরে',d:3,mx:3},
 {id:'par',n:'Ace Power 1000mg',g:'Paracetamol',u:'ব্যথা বা জ্বর হলে',q:'১টি',m:'খাবারের পরে — যেদিন ব্যথা বা জ্বর হয়',mx:3,from:CUT},
 {id:'bro',n:'Laxyl 3mg',g:'Bromazepam',u:'ঘুমের সমস্যা হলে',q:'১টি',m:'রাত ১০টায়',mx:1},
@@ -214,7 +215,7 @@ Object.keys(d.tk).forEach(k=>{const[p,m,s]=k.split('|');const x=(d.rx||{})[k]||'
 Object.keys(d.pr).forEach(k=>{const[p,m]=k.split('|');d.pr[k].forEach(t=>o['p|'+k+'|'+t]=['prn_doses',{dose_date:p,med_id:m,taken_at:iso(t)},'dose_date=eq.'+p+'&med_id=eq.'+m+'&taken_at=eq.'+encodeURIComponent(iso(t))])});
 d.ins.forEach(e=>o['i|'+e.t]=['insulin_logs',{logged_at:iso(e.t),glucose_mmol:e.g,units_taken:e.u,advised_units:e.a,meal:e.ml,timing:e.w,eating:e.ea},'logged_at=eq.'+encodeURIComponent(iso(e.t)),e.by]);
 d.bp.forEach(e=>o['b|'+e.t]=['bp_logs',{logged_at:iso(e.t),systolic:e.s,diastolic:e.d},'logged_at=eq.'+encodeURIComponent(iso(e.t)),e.by]);
-(d.vt||[]).forEach(e=>o['v|'+e.t]=['vitals_logs',{logged_at:iso(e.t),temperature_f:e.f,height_cm:e.h,bmi:e.i},'logged_at=eq.'+encodeURIComponent(iso(e.t)),e.by]);
+(d.vt||[]).forEach(e=>o['v|'+e.t]=['vitals_logs',{logged_at:iso(e.t),temperature_f:e.f,height_cm:e.h,bmi:e.i,weight_kg:e.w},'logged_at=eq.'+encodeURIComponent(iso(e.t)),e.by]);
 (d.cn||[]).forEach(e=>o['n|'+e.t]=['clinical_notes',{noted_at:iso(e.t),doctor:e.dr||null,impression:e.im||[],advice:e.ad||null},'noted_at=eq.'+encodeURIComponent(iso(e.t)),e.by]);return o}
 async function push(){if(!PC||!WHO||!R||busy)return;busy=true;try{let f;do{dirty=false;f=flat(D);const q=[],z=[];
 Object.keys(f).forEach(i=>{if(!R[i]){const r=f[i];z.push(api(r[0],{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({profile_key:PC,...r[1],entered_by:r[3]||WHO})}))}});
@@ -226,7 +227,7 @@ a.forEach(r=>{const k=r.dose_date+'|'+r.med_id+'|'+r.slot;n.tk[k]=Date.parse(r.t
 b.forEach(r=>{const k=r.dose_date+'|'+r.med_id;(n.pr[k]=n.pr[k]||[]).push(Date.parse(r.taken_at))});
 c.forEach(r=>n.ins.push({t:Date.parse(r.logged_at),g:+r.glucose_mmol,u:+r.units_taken,a:r.advised_units==null?null:+r.advised_units,ml:r.meal,w:r.timing,ea:r.eating,by:r.entered_by}));
 d.forEach(r=>n.bp.push({t:Date.parse(r.logged_at),s:r.systolic,d:r.diastolic,by:r.entered_by}));
-v.forEach(r=>n.vt.push({t:Date.parse(r.logged_at),f:r.temperature_f==null?null:+r.temperature_f,h:r.height_cm==null?null:+r.height_cm,i:r.bmi==null?null:+r.bmi,by:r.entered_by}));
+v.forEach(r=>n.vt.push({t:Date.parse(r.logged_at),f:r.temperature_f==null?null:+r.temperature_f,h:r.height_cm==null?null:+r.height_cm,i:r.bmi==null?null:+r.bmi,w:r.weight_kg==null?null:+r.weight_kg,by:r.entered_by}));
 cn.forEach(r=>n.cn.push({t:Date.parse(r.noted_at),dr:r.doctor||'',im:r.impression||[],ad:r.advice||'',by:r.entered_by}));
 R=flat(n);
 if(first){const L=D;Object.keys(L.tk).forEach(k=>{if(!n.tk[k]){n.tk[k]=L.tk[k];n.tb[k]=(L.tb||{})[k]||WHO;n.rx[k]=(L.rx||{})[k]||'prior'}});
@@ -247,9 +248,11 @@ hrOf=(m,k)=>(m.tm&&m.tm[k])||SL[k][1],
 crs=(m,d)=>{if(m.wd)return'প্রতি মঙ্গল ও শুক্রবার';if(!m.d)return'চলমান — ডাক্তার না বলা পর্যন্ত';const e=endOf(m),r=dif(d,e);return r>0?fd(e)+' পর্যন্ত • বাকি '+bn(r)+' দিন':'কোর্সের শেষ দিন'};
 const actOld=(o,d)=>d>=S&&(!o.d||d<=endOf(o))&&(!o.wd||o.wd.includes(d.getDay()));
 function items(d){const r=[];MD.forEach(m=>{if(act(m,d)){[...m.s].forEach(k=>{const h=hrOf(m,k),t=at(d,h);if(!(ymd(d)==ymd(S)&&h<12)&&(!m.from||t>=m.from)&&(!m.until||t<m.until))r.push({m,k,h,key:ymd(d)+'|'+m.id+'|'+k})})}});
+MD.forEach(m=>{if(m.until&&m.toPrn&&actOld(m,d))[...m.s].forEach(k=>{const h=hrOf(m,k),key=ymd(d)+'|'+m.id+'|'+k;if(at(d,h)>=m.until&&D.tk[key]&&(D.rx[key]||'prior')=='prior')r.push({m,k,h,key,pri:1})})});
 return r.map(x=>{const o=x.m.from&&MD.find(y=>y.id==x.m.id&&y.until);return o&&D.tk[x.key]&&(D.rx[x.key]||'prior')=='prior'&&actOld(o,d)?{...x,m:o,pri:1}:x})}
+const conv=k=>{const p=k.split('|'),o=MD.find(y=>y.id==p[1]&&y.until);if(o&&o.toPrn){const pk=p[0]+'|'+p[1];D.pr[pk]=(D.pr[pk]||[]).concat(D.tk[k]).sort((a,b)=>a-b);delete D.tk[k];delete D.rx[k]}else D.rx[k]='new'};
 function priKeys(){const L=[];Object.keys(D.tk).forEach(k=>{const[p,i,sl]=k.split('|'),q=p.split('-').map(Number),dd=new Date(q[0],q[1]-1,q[2]),o=MD.find(y=>y.id==i&&y.until);
-if(o&&MD.some(y=>y.id==i&&y.from)&&(D.rx[k]||'prior')=='prior'&&at(dd,hrOf(o,sl))>=CUT&&actOld(o,dd))L.push([k,dd,o,sl])});return L.sort((x,y)=>x[1]-y[1])}
+if(o&&(MD.some(y=>y.id==i&&y.from)||PRN.some(y=>y.id==i&&y.from))&&(D.rx[k]||'prior')=='prior'&&at(dd,hrOf(o,sl))>=o.until&&actOld(o,dd))L.push([k,dd,o,sl])});return L.sort((x,y)=>x[1]-y[1])}
 function gs(g,w){if(g<4)return['কম — বিপজ্জনক','er'];if(w=='p')return g<=8?['ভালো','ok']:g<10?['নিয়ন্ত্রণে','ok']:g<15?['বেশি','wn']:['অনেক বেশি','er'];
 return g<5?['একটু কম','wn']:g<=6?['চমৎকার','ok']:g<7?['নিয়ন্ত্রণে','ok']:g<15?['বেশি','wn']:['অনেক বেশি','er']}
 function bs(s,d){return s>=180||d>=110?['খুব বেশি','er']:s>=130||d>=80?['একটু বেশি','wn']:s<100||d<60?['কম','wn']:['ঠিক আছে','ok']}
@@ -269,6 +272,7 @@ E(N,'নেফ্রোলজি — Dr. Mosaddequr Ahmed (ডায়ালা
 E(N,'ইন্টারনাল মেডিসিন — Dr. Pratik Dewan','dr');
 E(N,'রক্ত পরীক্ষা: RFT ও CBC','ts');
 E(new Date(2026,10,22),'কিডনি সংক্রান্ত পরীক্ষা করান — নেফ্রোলজিস্টের পরামর্শ','ts');
+E(new Date(2026,11,7),'নেফ্রোলজিস্টের ফলো-আপ (১ সপ্তাহ) — আগে CBC, creatinine, serum electrolytes, PO4 পরীক্ষা করান','dr');
 for(let i=0;i<22;i++){const d=add(td,i);if(d.getDay()==2||d.getDay()==5)E(d,'ইপিও ইনজেকশন (Eposis) নেওয়ার দিন','ep')}
 E(add(S,4),'ভারী জিনিস তোলা ও হাত ভাঁজ করা নিষেধ — শেষ দিন','rl');
 E(add(S,13),'পূর্ণ বিশ্রামের শেষ দিন (২ সপ্তাহ)','rl');
@@ -339,14 +343,14 @@ function rLogs(){const f=t=>{const d=sh(t);return fd(d)+' '+tm(t)},
 row=(a,k,fn)=>a.map((e,i)=>[e,i]).slice(-5).reverse().map(r=>'<div class="lg"><span>'+f(r[0].t)+'</span><span>'+fn(r[0])+'</span><button class="x" data-x="'+k+':'+r[1]+'" aria-label="মুছুন">×</button></div>').join('')||'<p class="mu">এখনো কোনো রেকর্ড নেই।</p>';
 $('il').innerHTML=row(D.ins,'ins',e=>'সুগার '+bn(e.g)+' • ইনসুলিন '+bn(e.u)+' ইউনিট • '+SL[e.ml][0]+(e.by?' • '+e.by:''));
 $('bl').innerHTML=row(D.bp,'bp',e=>bn(e.s)+'/'+bn(e.d)+' — '+bs(e.s,e.d)[0]+(e.by?' • '+e.by:''));
-$('vl').innerHTML=row(D.vt,'vt',e=>[e.f!=null?'তাপমাত্রা '+bn(e.f)+'°F':'',e.h!=null?'উচ্চতা '+bn(e.h)+' সেমি':'',e.i!=null?'BMI '+bn(e.i):''].filter(Boolean).join(' • ')+(e.by?' • '+e.by:''))}
+$('vl').innerHTML=row(D.vt,'vt',e=>[e.f!=null?'তাপমাত্রা '+bn(e.f)+'°F':'',e.h!=null?'উচ্চতা '+bn(e.h)+' সেমি':'',e.i!=null?'BMI '+bn(e.i):'',e.w!=null?'ওজন '+bn(e.w)+' কেজি':''].filter(Boolean).join(' • ')+(e.by?' • '+e.by:''))}
 function rTl(){const X=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dy=e=>ymd(sh(e.t));
-$('tl').innerHTML=D.cn.map((n,i)=>[n,i]).sort((a,b)=>b[0].t-a[0].t).map(([n,i])=>{const d=dy(n),v=D.bp.filter(e=>dy(e)==d).map(e=>'প্রেসার '+bn(e.s)+'/'+bn(e.d)).concat(D.vt.filter(e=>dy(e)==d).map(e=>[e.f!=null?'তাপমাত্রা '+bn(e.f)+'°F':'',e.h!=null?'উচ্চতা '+bn(e.h)+' সেমি':'',e.i!=null?'BMI '+bn(e.i):''].filter(Boolean).join(' • ')));
+$('tl').innerHTML=D.cn.map((n,i)=>[n,i]).sort((a,b)=>b[0].t-a[0].t).map(([n,i])=>{const d=dy(n),v=D.bp.filter(e=>dy(e)==d).map(e=>'প্রেসার '+bn(e.s)+'/'+bn(e.d)).concat(D.vt.filter(e=>dy(e)==d).map(e=>[e.f!=null?'তাপমাত্রা '+bn(e.f)+'°F':'',e.h!=null?'উচ্চতা '+bn(e.h)+' সেমি':'',e.i!=null?'BMI '+bn(e.i):'',e.w!=null?'ওজন '+bn(e.w)+' কেজি':''].filter(Boolean).join(' • ')));
 return'<div class="cd"><div class="sh"><span>'+fd(sh(n.t))+' '+bn(sh(n.t).getFullYear())+'</span><span>'+X(n.dr)+'<button class="x" data-x="cn:'+i+'" aria-label="মুছুন">×</button></span></div><div>'+n.im.map(x=>'<span class="tg wn">'+X(x)+'</span> ').join('')+'</div>'+(v.length?'<div class="mu">মাপ: '+v.join(' • ')+'</div>':'')+(n.ad?'<div class="mu">'+X(n.ad)+'</div>':'')+'</div>'}).join('')||'<p class="mu">এখনো কোনো নোট নেই।</p>'}
-$('vv').onclick=()=>{const f=parseFloat(en($('vtf').value)),h=parseFloat(en($('vhc').value)),i=parseFloat(en($('vbm').value)),T=pt('vdt'),ok=(x,a,b)=>isNaN(x)||(x>=a&&x<=b);
-if((isNaN(f)&&isNaN(h)&&isNaN(i))||!ok(f,90,110)||!ok(h,50,250)||!ok(i,8,80)){$('vm').innerHTML='<div class="al er">অন্তত একটি মাপ ইংরেজি সংখ্যায় লিখুন (তাপমাত্রা °F ৯০–১১০, উচ্চতা সেমি ৫০–২৫০, BMI ৮–৮০)।</div>';return}
+$('vv').onclick=()=>{const f=parseFloat(en($('vtf').value)),h=parseFloat(en($('vhc').value)),i=parseFloat(en($('vbm').value)),wk=parseFloat(en($('vwk').value)),T=pt('vdt'),ok=(x,a,b)=>isNaN(x)||(x>=a&&x<=b);
+if((isNaN(f)&&isNaN(h)&&isNaN(i)&&isNaN(wk))||!ok(wk,20,300)||!ok(f,90,110)||!ok(h,50,250)||!ok(i,8,80)){$('vm').innerHTML='<div class="al er">অন্তত একটি মাপ ইংরেজি সংখ্যায় লিখুন (তাপমাত্রা °F ৯০–১১০, উচ্চতা সেমি ৫০–২৫০, BMI ৮–৮০)।</div>';return}
 if(!(T>0)||T>Date.now()+6e4){$('vm').innerHTML='<div class="al er">তারিখ ও সময় ঠিক নেই; ভবিষ্যতের সময় দেওয়া যাবে না।</div>';return}
-D.vt.push({t:T,f:isNaN(f)?null:f,h:isNaN(h)?null:h,i:isNaN(i)?null:i});D.vt.sort((x,y)=>x.t-y.t);save();['vtf','vhc','vbm','vdt'].forEach(x=>$(x).value='');$('vm').innerHTML='<div class="al ok">সংরক্ষিত হয়েছে ✓</div>';renderAll()};
+D.vt.push({t:T,f:isNaN(f)?null:f,h:isNaN(h)?null:h,i:isNaN(i)?null:i,w:isNaN(wk)?null:wk});D.vt.sort((x,y)=>x.t-y.t);save();['vtf','vhc','vbm','vwk','vdt'].forEach(x=>$(x).value='');$('vm').innerHTML='<div class="al ok">সংরক্ষিত হয়েছে ✓</div>';renderAll()};
 const SH={M:['#FFF9C4','#FFEB3B','#F57F17'],N:['#C8E6C9','#4CAF50','#1B5E20'],E:['#BBDEFB','#2196F3','#0D47A1']},
 fg=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),L=.2126*v[0]+.7152*v[1]+.0722*v[2];return (L+.05)/.05>=1.05/(L+.05)?'#000':'#fff'},
 shade=(m,k)=>SH[k=='D'?'M':k][rk(m,k)],
@@ -374,7 +378,7 @@ $('chbn').innerHTML=B.length?'<span style="color:var(--er)">●</span> উপর
 function showTab(t){['main','sch','ch'].forEach(x=>{$('tab'+x).hidden=x!=t});[...$('nv').children].forEach(b=>b.classList.toggle('on',b.dataset.tab==t));try{localStorage.setItem('sinho_tab',t)}catch(e){}if(t=='sch')rSch();if(t=='ch')rCh();window.scrollTo(0,0)}
 $('chf').innerHTML=FL.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');$('chf').onchange=rCh;
 $('nv').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tab)showTab(b.dataset.tab)});
-function rPri(){const L=priKeys();$('pw2').innerHTML=L.length?'<div class="al wn"><b>'+P2+'</b></div>'+L.map(x=>'<div class="lg"><span>'+fd(x[1])+' • '+SL[x[3]][0]+'</span><span>'+x[2].n+' — '+x[2].q+' • '+((x[2].mm&&x[2].mm[x[3]])||x[2].m)+'</span><button data-cv="'+x[0]+'">নতুন নিয়মে আপডেট</button></div>').join('')+'<button class="p" data-cvall="1">সব নতুন নিয়মে আপডেট করুন</button>':'<p class="mu">আগের প্রেসক্রিপশন অনুযায়ী নেওয়া কোনো ডোজ নেই ✓</p>'}
+function rPri(){const L=priKeys();$('pw2').innerHTML=L.length?'<div class="al wn"><b>'+P2+'</b></div>'+L.map(x=>'<div class="lg"><span>'+fd(x[1])+' • '+SL[x[3]][0]+'</span><span>'+x[2].n+' — '+x[2].q+' • '+((x[2].mm&&x[2].mm[x[3]])||x[2].m)+'</span><button data-cv="'+x[0]+'">'+(x[2].toPrn?'প্রয়োজনে-ডোজ হিসেবে আপডেট':'নতুন নিয়মে আপডেট')+'</button></div>').join('')+'<button class="p" data-cvall="1">সব নতুন নিয়মে আপডেট করুন</button>':'<p class="mu">আগের প্রেসক্রিপশন অনুযায়ী নেওয়া কোনো ডোজ নেই ✓</p>'}
 $('nbtn').onclick=()=>{const T=pt('ndt'),ad=$('nad').value.trim().slice(0,2000),im=$('nim').value.split(',').map(x=>x.trim()).filter(Boolean),dr=$('ndr').value.trim().slice(0,150),o=$('nmsg');
 if(!ad&&!im.length){o.innerHTML='<div class="al er">রোগ/অবস্থা বা পরামর্শ লিখুন।</div>';return}
 if(!(T>0)||T>Date.now()+6e4){o.innerHTML='<div class="al er">তারিখ ও সময় ঠিক নেই; ভবিষ্যতের সময় দেওয়া যাবে না।</div>';return}
@@ -408,19 +412,19 @@ Object.keys(D.tk).forEach(k=>{const[p,m,sl]=k.split('|');R.push([D.tk[k],['ও�
 Object.keys(D.pr).forEach(k=>{const[p,m]=k.split('|');D.pr[k].forEach(t=>R.push([t,['ওষুধ (প্রয়োজনে)',p,dt(t)[1],nm(m,p),'','','','','','','','','']]))});
 D.ins.forEach(e=>{const x=dt(e.t);R.push([e.t,['সুগার ও ইনসুলিন',x[0],x[1],'',SL[e.ml]?SL[e.ml][0]:'',e.g,e.u,e.a==null?'':e.a,e.w=='p'?'খাবারের ২ ঘণ্টা পরে':'খাবারের আগে',E[e.ea]||'','','',e.by||'']])});
 D.bp.forEach(e=>{const x=dt(e.t);R.push([e.t,['প্রেসার',x[0],x[1],'','','','','','','',e.s,e.d,e.by||'']])});
-D.vt.forEach(e=>{const x=dt(e.t);R.push([e.t,['শরীরের মাপ',x[0],x[1],'','','','','','','','','',e.by||'',e.f==null?'':e.f,e.h==null?'':e.h,e.i==null?'':e.i]])});
+D.vt.forEach(e=>{const x=dt(e.t);R.push([e.t,['শরীরের মাপ',x[0],x[1],'','','','','','','','','',e.by||'',e.f==null?'':e.f,e.h==null?'':e.h,e.i==null?'':e.i,e.w==null?'':e.w]])});
 D.cn.forEach(n=>{const x=dt(n.t);R.push([n.t,['ডাক্তারের নোট',x[0],x[1],n.im.join(' / '),(n.dr||'')+(n.ad?' — '+n.ad:''),'','','','','','','',n.by||'']])});
 if(!R.length){$('exm').textContent='এখনো কোনো রেকর্ড নেই।';return}
 R.sort((a,b)=>a[0]-b[0]);
-const H=['ধরন','তারিখ','সময় (ঢাকা)','ওষুধ / বিষয়','বেলা / বিবরণ','সুগার (mmol/L)','ইনসুলিন (ইউনিট)','পরামর্শ (ইউনিট)','সুগার মাপা','খাবার','প্রেসার উপরের','প্রেসার নিচের','কে লিখেছেন','তাপমাত্রা (°F)','উচ্চতা (সেমি)','BMI'],
-csv='\ufeff'+[H].concat(R.map(r=>r[1].length>13?r[1]:r[1].concat(['','','']))).map(r=>r.map(q).join(',')).join('\r\n'),
+const H=['ধরন','তারিখ','সময় (ঢাকা)','ওষুধ / বিষয়','বেলা / বিবরণ','সুগার (mmol/L)','ইনসুলিন (ইউনিট)','পরামর্শ (ইউনিট)','সুগার মাপা','খাবার','প্রেসার উপরের','প্রেসার নিচের','কে লিখেছেন','তাপমাত্রা (°F)','উচ্চতা (সেমি)','BMI','ওজন (কেজি)'],
+csv='\ufeff'+[H].concat(R.map(r=>r[1].length>13?r[1]:r[1].concat(['','','','']))).map(r=>r.map(q).join(',')).join('\r\n'),
 a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='medication-records-'+ymd(NOW())+'.csv';document.body.appendChild(a);a.click();a.remove();
 $('exm').textContent=bn(R.length)+'টি রেকর্ড ডাউনলোড হয়েছে।'};
 $('pv').onclick=()=>{sel=add(sel,-1);rSlots();rPrn()};$('nx').onclick=()=>{sel=add(sel,1);rSlots();rPrn()};$('td').onclick=()=>{sel=dt0(NOW());rSlots();rPrn()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const a=t.dataset;
 if(a.gm){$('ml').value=a.gm;$('w').value=a.gw;calc();$('g').scrollIntoView({block:'center'});$('g').focus({preventScroll:true});return}
 if(a.x){const p=a.x.split(':');D[p[0]].splice(+p[1],1)}
-else if(a.cv){D.rx[a.cv]='new'}else if(a.cvall){priKeys().forEach(x=>{D.rx[x[0]]='new'})}
+else if(a.cv){conv(a.cv)}else if(a.cvall){priKeys().forEach(x=>conv(x[0]))}
 else if(a.all){items(sel).filter(x=>x.k==a.all).forEach(x=>{if(!D.tk[x.key]){D.tk[x.key]=Date.now();D.rx[x.key]=rxOf(x.key)}})}
 else if(a.pr){const k=ymd(sel)+'|'+a.pr;(D.pr[k]=D.pr[k]||[]).push(Date.now())}
 else if(a.un){const k=ymd(sel)+'|'+a.un;(D.pr[k]||[]).pop()}
